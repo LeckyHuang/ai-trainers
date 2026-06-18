@@ -1,5 +1,9 @@
-# 敏感配置 - 禁止提交
-backend/.env
+# 敏感配置 - 禁止提交（全局覆盖所有子目录的 .env 变体）
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
 backend/data/INITIAL_ADMIN_PASSWORD.txt
 
 # 运行时产物
@@ -41,6 +45,9 @@ backend/app.db
 .ruff_cache/
 .coverage
 htmlcov/
+
+# Local QA test artifacts
+_qa/
 
 # 系统文件
 .DS_Store
