@@ -11,7 +11,7 @@ const router = useRouter()
 const auth = useAuthStore()
 const loading = ref(true)
 const assignments = ref<TaskAssignment[]>([])
-const activeFilter = ref<'all' | 'qa' | 'roleplay'>('all')
+const activeFilter = ref<'all' | 'qa' | 'roleplay' | 'presentation'>('all')
 const windowWidth = ref(window.innerWidth)
 
 const isPC = computed(() => windowWidth.value >= 768)
@@ -44,8 +44,17 @@ onMounted(async () => {
 })
 
 function getTypeLabel(type: string) {
-  return type === 'qa' ? '知识问答' : '模拟对练'
+  if (type === 'qa') return '知识问答'
+  if (type === 'presentation') return '方案试讲'
+  return '模拟对练'
 }
+
+function getTaskIcon(type: string) {
+  if (type === 'qa') return 'task-qa'
+  if (type === 'presentation') return 'mic'
+  return 'task-roleplay'
+}
+
 
 // StatusDot helpers
 function getPracticeState(a: TaskAssignment): 'todo' | 'progress' | 'done' {
@@ -87,6 +96,7 @@ const filterTabs = [
   ['all', '全部'],
   ['qa', '知识问答'],
   ['roleplay', '模拟对练'],
+  ['presentation', '方案试讲'],
 ] as const
 
 const mobileTab = ref<'todo' | 'doing' | 'done'>('todo')
@@ -170,8 +180,9 @@ function userInitial() {
         @click="router.push(`/tasks/${a.task_id}`)"
       >
         <div class="task-card-inner">
-          <div class="task-icon-pc" :class="getTaskType(a.task)">
-            <AppIcon :name="getTaskType(a.task) === 'qa' ? 'task-qa' : 'task-roleplay'" :size="20" />
+          <div class="task-icon-pc" :class="getTaskType(a.task)"
+            :style="getTaskType(a.task) === 'presentation' ? 'background:rgba(255,149,0,0.12);color:#FF9500' : ''">
+            <AppIcon :name="getTaskIcon(getTaskType(a.task))" :size="20" />
           </div>
           <div style="flex:1;min-width:0">
             <div style="font-size:11px;font-weight:600;color:var(--color-primary);letter-spacing:0.3px;margin-bottom:2px">{{ getTypeLabel(getTaskType(a.task)).toUpperCase() }}</div>
@@ -243,11 +254,12 @@ function userInitial() {
         >
           <!-- Top row: icon + info + chevron -->
           <div class="task-card-top">
-            <div class="task-icon" :class="getTaskType(a.task)">
-              <AppIcon :name="getTaskType(a.task) === 'qa' ? 'task-qa' : 'task-roleplay'" :size="20" />
+            <div class="task-icon" :class="getTaskType(a.task)"
+              :style="getTaskType(a.task) === 'presentation' ? 'background:rgba(255,149,0,0.12);color:#FF9500' : ''">
+              <AppIcon :name="getTaskIcon(getTaskType(a.task))" :size="20" />
             </div>
             <div class="task-info">
-              <div class="type-label" :class="getTaskType(a.task) === 'qa' ? 'type-label-blue' : 'type-label-green'">
+              <div class="type-label" :class="getTaskType(a.task) === 'qa' ? 'type-label-blue' : (getTaskType(a.task) === 'presentation' ? 'type-label-orange' : 'type-label-green')">
                 {{ getTypeLabel(getTaskType(a.task)) }}
               </div>
               <div class="task-title">{{ a.task.title }}</div>
@@ -359,6 +371,7 @@ function userInitial() {
 .type-label { font-size: 11px; font-weight: 600; letter-spacing: 0.3px; margin-bottom: 3px; }
 .type-label-blue { color: #007AFF; }
 .type-label-green { color: #34C759; }
+.type-label-orange { color: #FF9500; }
 .task-title { font-size: 16px; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
 .task-desc {
   font-size: 12px; color: var(--text-secondary);

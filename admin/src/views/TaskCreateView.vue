@@ -14,7 +14,7 @@ const saving = ref(false)
 const form = ref({
   title: '',
   description: '',
-  type: 'qa' as 'qa' | 'roleplay',
+  type: 'qa' as 'qa' | 'roleplay' | 'presentation',
   start_at: '',
   end_at: '',
   // qa specific
@@ -31,6 +31,9 @@ const form = ref({
   topic: '',        // 交流话题（约束对话方向和内容主题）
   difficulty_level: 'medium' as 'easy' | 'medium' | 'hard',
   time_limit: 30,
+  // presentation specific
+  presentation_objective: '',
+  max_duration_minutes: 10,
 })
 
 const banks = ref<QuestionBank[]>([])
@@ -68,6 +71,9 @@ async function submit() {
   if (form.value.type === 'roleplay' && form.value.persona_ids.length === 0) {
     showToast('请选择至少一个角色', 'error'); return
   }
+  if (form.value.type === 'presentation' && !form.value.presentation_objective.trim()) {
+    showToast('请填写任务目标', 'error'); return
+  }
   saving.value = true
   try {
     const payload: any = {
@@ -87,6 +93,9 @@ async function submit() {
       payload.bank_ids = form.value.bank_ids
       payload.config.practice_count = form.value.practice_count
       payload.config.exam_count = form.value.exam_count
+    } else if (form.value.type === 'presentation') {
+      payload.config.objective = form.value.presentation_objective
+      payload.config.max_duration_minutes = form.value.max_duration_minutes
     } else {
       payload.persona_ids = form.value.persona_ids
       payload.config.objective = form.value.objective
@@ -137,7 +146,7 @@ const steps = ['基本信息', '内容配置', '确认创建']
           </div>
           <div class="field">
             <label>任务类型 <span class="required">*</span></label>
-            <div class="type-select">
+            <div class="type-select type-select-3">
               <div
                 class="type-option"
                 :class="{ active: form.type === 'qa' }"
@@ -155,6 +164,15 @@ const steps = ['基本信息', '内容配置', '确认创建']
                 <div class="type-icon"><AdminIcon name="roleplay" /></div>
                 <div class="type-label">模拟对练</div>
                 <div class="type-desc">与 AI 扮演的角色进行对话演练</div>
+              </div>
+              <div
+                class="type-option"
+                :class="{ active: form.type === 'presentation' }"
+                @click="form.type = 'presentation'"
+              >
+                <div class="type-icon" style="color:#FF9500"><AdminIcon name="roleplay" /></div>
+                <div class="type-label">方案试讲</div>
+                <div class="type-desc">学员录制一段方案讲解，AI 从多维度综合评分</div>
               </div>
             </div>
           </div>
@@ -241,6 +259,64 @@ const steps = ['基本信息', '内容配置', '确认创建']
               <span class="check-mark" v-if="form.material_ids.includes(f.id)">✓</span>
             </div>
             <div v-if="files.length === 0" class="empty-hint">暂无文件</div>
+          </div>
+        </template>
+
+        <!-- Presentation config -->
+        <template v-else-if="form.type === 'presentation'">
+          <h3 class="form-section-title">方案配置</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>任务目标 <span class="required">*</span></label>
+              <textarea v-model="form.presentation_objective" placeholder="例如：向制造业大客户介绍 XX 产品方案" rows="3" />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>录音时长上限（分钟）</label>
+                <input v-model.number="form.max_duration_minutes" type="number" min="1" max="30" style="width:100px" />
+              </div>
+            </div>
+          </div>
+
+          <div class="section-divider" />
+          <h3 class="form-section-title">关联学习材料（可选）</h3>
+          <div class="check-grid">
+            <div
+              v-for="f in files"
+              :key="f.id"
+              class="check-item"
+              :class="{ selected: form.material_ids.includes(f.id) }"
+              @click="toggleId(form.material_ids, f.id)"
+            >
+              <span class="check-icon">PDF</span>
+              <div>
+                <div class="check-name">{{ f.original_name }}</div>
+                <div class="check-sub">{{ f.created_at?.slice(0,10) }}</div>
+              </div>
+              <span class="check-mark" v-if="form.material_ids.includes(f.id)">✓</span>
+            </div>
+            <div v-if="files.length === 0" class="empty-hint">暂无文件</div>
+          </div>
+
+          <div class="section-divider" />
+          <h3 class="form-section-title">考核设置</h3>
+          <div class="form-grid">
+            <div class="field-row">
+              <div class="field">
+                <label>合格分数线</label>
+                <div class="score-input-wrap">
+                  <input v-model.number="form.pass_score" type="number" min="0" max="100" />
+                  <span class="score-unit">分</span>
+                </div>
+              </div>
+              <div class="field">
+                <label>优秀分数线</label>
+                <div class="score-input-wrap">
+                  <input v-model.number="form.excellence_score" type="number" min="0" max="100" />
+                  <span class="score-unit">分</span>
+                </div>
+              </div>
+            </div>
           </div>
         </template>
 
@@ -353,7 +429,7 @@ const steps = ['基本信息', '内容配置', '确认创建']
           </div>
           <div class="confirm-row">
             <span class="confirm-key">任务类型</span>
-            <span class="confirm-val">{{ form.type === 'qa' ? '知识问答' : '模拟对练' }}</span>
+            <span class="confirm-val">{{ form.type === 'qa' ? '知识问答' : form.type === 'presentation' ? '方案试讲' : '模拟对练' }}</span>
           </div>
           <div class="confirm-row" v-if="form.type === 'qa'">
             <span class="confirm-key">题库数量</span>
@@ -362,6 +438,14 @@ const steps = ['基本信息', '内容配置', '确认创建']
           <div class="confirm-row" v-if="form.type === 'roleplay'">
             <span class="confirm-key">角色数量</span>
             <span class="confirm-val">{{ form.persona_ids.length }} 个</span>
+          </div>
+          <div class="confirm-row" v-if="form.type === 'presentation' && form.presentation_objective">
+            <span class="confirm-key">任务目标</span>
+            <span class="confirm-val">{{ form.presentation_objective }}</span>
+          </div>
+          <div class="confirm-row" v-if="form.type === 'presentation'">
+            <span class="confirm-key">录音时长上限</span>
+            <span class="confirm-val">{{ form.max_duration_minutes }} 分钟</span>
           </div>
           <div class="confirm-row" v-if="form.type === 'roleplay' && form.topic">
             <span class="confirm-key">交流话题</span>
@@ -430,6 +514,7 @@ textarea { resize: vertical; }
 input:focus, textarea:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0,102,204,0.1); outline: none; }
 
 .type-select { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.type-select-3 { grid-template-columns: repeat(3, 1fr); }
 .type-option { border: 2px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer; transition: all 150ms; }
 .type-option:hover { border-color: var(--color-primary); }
 .type-option.active { border-color: var(--color-primary); background: rgba(0,102,204,0.04); }

@@ -20,6 +20,7 @@ const router = createRouter({
         { path: 'tasks/:id/role-select', component: () => import('@/views/RoleSelectView.vue') },
         { path: 'qa/:submissionId/result', component: () => import('@/views/QaResultView.vue') },
         { path: 'roleplay/:submissionId/result', component: () => import('@/views/RoleplayResultView.vue') },
+        { path: 'tasks/:id/presentation-result', component: () => import('@/views/PresentationResultView.vue') },
       ],
     },
 
@@ -28,6 +29,8 @@ const router = createRouter({
     { path: '/tasks/:id/qa', component: () => import('@/views/QaSessionView.vue') },
     { path: '/tasks/:id/roleplay', component: () => import('@/views/RoleplayView.vue') },
     { path: '/tasks/:id/exam', component: () => import('@/views/ExamView.vue') },
+    { path: '/tasks/:id/presentation-intro', component: () => import('@/views/PresentationIntroView.vue') },
+    { path: '/tasks/:id/presentation-record', component: () => import('@/views/PresentationRecordView.vue') },
     { path: '/:pathMatch(.*)*', redirect: '/home' },
   ],
 })

@@ -135,5 +135,31 @@ class ASRService:
 
         return {"success": False, "text": "", "error": "识别超时"}
 
+    # ## 长音频转写（> 1分钟），优先尝试阿里云百炼 Fun-ASR，失败后回退豆包 ──
+    async def transcribe_long(self, file_path: str) -> dict:
+        """长音频转写。先尝试阿里云百炼 Fun-ASR 异步任务；本地开发环境不可用时回退豆包。"""
+        if not Path(file_path).exists():
+            return {"success": False, "text": "", "error": "文件不存在"}
+        try:
+            result = await self._transcribe_funasr(file_path)
+            if result.get("success"):
+                return result
+            logger.warning(f"Fun-ASR 失败，回退豆包: {result.get('error')}")
+        except Exception as e:
+            logger.warning(f"Fun-ASR 异常，回退豆包: {e}")
+        # 回退到豆包
+        return await self.transcribe(file_path)
+
+    # ## 阿里云百炼 Fun-ASR 异步转写（需要公网可访问的音频 URL）────────────
+    async def _transcribe_funasr(self, file_path: str) -> dict:
+        """Fun-ASR 异步任务提交+轮询。本地环境因无公网 URL 通常会 fallback。"""
+        api_key = settings.QWEN_API_KEY
+        if not api_key:
+            return {"success": False, "text": "", "error": "QWEN_API_KEY 未配置"}
+
+        # Fun-ASR 需要公网可访问的音频 URL，本地开发环境无法提供，直接返回不可用
+        # 生产环境需将文件上传到 OSS 并传入 file_urls
+        return {"success": False, "text": "", "error": "Fun-ASR 需要公网音频 URL，本地环境不可用"}
+
 
 asr_service = ASRService()

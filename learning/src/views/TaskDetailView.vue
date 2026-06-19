@@ -36,6 +36,11 @@ onMounted(async () => {
       router.replace(`/tasks/${taskId}/role-select`)
       return
     }
+    // presentation 任务直接跳介绍页
+    if (type === 'presentation') {
+      router.replace(`/tasks/${taskId}/presentation-intro`)
+      return
+    }
 
     const [personaRes, fileResults, subsRes] = await Promise.all([
       personasApi.list().catch(() => []),

@@ -98,6 +98,16 @@ export const roleplayApi = {
   },
 }
 
+// ## 方案试讲 API ─────────────────────────────────────────────────────────
+export const presentationApi = {
+  submit: (formData: FormData) =>
+    api.post('/presentation/submit', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      timeout: 180000,
+    }),
+  getResult: (submissionId: string) => api.get(`/presentation/${submissionId}/result`),
+}
+
 // ## TTS：直接用 fetch，需要拿回 Blob 再转 ObjectURL ──────────────────────
 export const ttsApi = {
   synthesize: async (text: string): Promise<string> => {

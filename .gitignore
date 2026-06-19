@@ -52,3 +52,6 @@ _qa/
 # 系统文件
 .DS_Store
 Thumbs.db
+
+# Claude Code worktrees
+.claude/
