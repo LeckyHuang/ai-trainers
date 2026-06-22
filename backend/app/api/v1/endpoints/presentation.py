@@ -7,12 +7,13 @@ from pathlib import Path
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.deps import get_current_user
 from app.db.database import get_db
-from app.models.task import Task, TaskSubmission, SubmissionAnswer
+from app.models.task import Task, TaskSubmission, SubmissionAnswer, TaskAssignment
 from app.models.user import User
 from app.services.ai.asr_service import asr_service
 from app.services.ai.llm_service import llm_service
@@ -50,6 +51,18 @@ async def submit_presentation(
         raise HTTPException(404, "任务不存在")
     if task.type != "presentation":
         raise HTTPException(400, "该任务不是方案试讲类型")
+    if task.status != "active":
+        raise HTTPException(403, "任务未发布，无法提交")
+    # 校验指派关系：非管理员仅能提交指派给自己的任务
+    if current_user.role not in ("admin", "superadmin"):
+        assign_res = await db.execute(
+            select(TaskAssignment).where(
+                TaskAssignment.task_id == task_id,
+                TaskAssignment.user_id == current_user.id,
+            )
+        )
+        if not assign_res.scalars().first():
+            raise HTTPException(403, "该任务未指派给您")
 
     objective = (task.config or {}).get("objective", "方案讲解与客户沟通")
 
