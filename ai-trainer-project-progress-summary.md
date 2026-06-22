@@ -133,7 +133,7 @@ app/ai/
 - **A15** 企业设置：基础信息 Tab + AI Provider 配置 Tab（LLM/ASR/TTS 各自 provider + model + API Key + 测试）
 
 ### E4 · 部署基础设施
-- Docker Compose 生产配置（nginx / api / celery / redis / postgres / minio 六服务）
+- Docker Compose 生产配置（nginx / api / celery / redis / mysql / minio 六服务）
 - Nginx：路由分发 + gzip + HTTPS 终止 + WebSocket `proxy_pass upgrade`
 - `.env.example` 模板（含所有必需环境变量说明）
 - 健康检查 `GET /health`
@@ -149,7 +149,7 @@ app/ai/
 
 | 决策 | 内容 |
 |------|------|
-| 多租户 | 单数据库 + `tenant_id` 行隔离 + PostgreSQL RLS |
+| 多租户 | 当前单租户 MySQL；远期单数据库 + `tenant_id` 行隔离 + PostgreSQL RLS |
 | 部署模式 | `DEPLOYMENT_MODE=standalone`（当前）vs `saas` |
 | 语音方案 | MVP：录制→上传→ASR→LLM→TTS，M2 升级流式 WebSocket ASR |
 | 评分策略 | 单题同步 HTTP（<5s），批量生成异步 Celery（10-60s） |

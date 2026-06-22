@@ -410,14 +410,15 @@ sudo certbot --nginx -d your-domain.com
 
 试用验证通过、签下首批客户前需要完成：
 
-1. **数据库迁移**：SQLite → PostgreSQL 16
+1. **数据库统一为 MySQL 8.0**（当前生产已用 MySQL；本地 SQLite 仅开发备用）
    - 初始化 alembic：`alembic init migrations`
    - 基于现有模型生成 baseline migration
-   - 数据迁移脚本：`pgloader` 或自写脚本
-   
-2. **多租户隔离**：
+   - SQLite→MySQL 数据迁移：导出/导入或自写脚本
+   - **远期（多租户 SaaS 阶段）**：再评估迁移至 PostgreSQL 16（RLS + JSONB），当前不迁、不并存
+
+2. **多租户隔离**（远期，多租户 SaaS 阶段落地）：
    - 所有表添加 `tenant_id` 字段
-   - 启用 PostgreSQL Row-Level Security
+   - 启用 PostgreSQL Row-Level Security（迁 PG 后）
    - JWT 中加入 tenant_id claim
    - 中间件设置 `SET app.current_tenant = ?`
 

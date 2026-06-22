@@ -70,9 +70,11 @@ AI陪练是一个面向企业内训的 AI 对话练习平台，支持云端 SaaS
 
 | 用途 | 技术 | 说明 |
 |---|---|---|
-| 主业务数据 | **PostgreSQL 16** | 行级安全（RLS）+ `tenant_id` 实现多租户隔离；`JSONB` 存储差异化配置 |
+| 主业务数据 | **MySQL 8.0**（当前）| 生产主库；JSON 类型存储差异化配置。多租户 SaaS 阶段规划迁移至 PostgreSQL 16（见下方「远期规划」）|
 | 缓存/会话/队列 | **Redis 7** | JWT 黑名单、Celery Broker、AI Provider 配置缓存（5min TTL）|
-| 全文检索 | PostgreSQL FTS（MVP）→ Elasticsearch（按需）| MVP 阶段 PG 内置全文检索够用 |
+| 全文检索 | MySQL FULLTEXT（当前）→ Elasticsearch（按需）| 单租户/少量企业阶段 MySQL 内置检索够用 |
+
+> **远期规划（未落地）**：做多租户 SaaS 时，主库迁移至 PostgreSQL 16，启用 RLS（行级安全）+ `tenant_id` 实现数据库强制租户隔离，`JSONB` 存储差异化配置。当前单租户模式不迁，避免 MySQL 与 PG 并存增加运维负担。
 
 ### 2.3 AI Provider 层（核心架构）
 
@@ -136,8 +138,8 @@ packages/
 └──────────┬───────────────────────────┬──────────────────┘
            │                           │
   ┌────────▼────────┐       ┌──────────▼──────────┐
-  │   PostgreSQL    │       │   Celery Workers      │
-  │  (RLS多租户隔离) │       │  (AI生成/异步任务)   │
+  │   MySQL 8.0     │       │   Celery Workers      │
+  │ (当前主库)       │       │  (AI生成/异步任务)   │
   └─────────────────┘       └──────────┬──────────┘
   ┌─────────────────┐                  │
   │      Redis      │       ┌──────────▼──────────┐
@@ -149,9 +151,11 @@ packages/
   └─────────────────┘
 ```
 
-### 3.2 多租户隔离策略
+### 3.2 多租户隔离策略（远期规划，当前未落地）
 
-**实现方式**：单数据库 + `tenant_id` 行隔离 + PostgreSQL Row Level Security
+**当前状态**：单租户模式，无 `tenant_id`，无 RLS，主库 MySQL。
+
+**远期规划**（做多租户 SaaS 时落地）：单数据库 + `tenant_id` 行隔离 + PostgreSQL Row Level Security
 
 所有业务表均包含 `tenant_id NOT NULL` 字段，并配置 RLS Policy，通过 Session 变量 `app.current_tenant_id` 自动过滤数据，杜绝跨租户访问。
 
@@ -1059,9 +1063,9 @@ interface RoleplayState {
 
 **后端**：
 - [ ] FastAPI 项目初始化（目录结构、settings 配置管理、CORS、全局异常处理）
-- [ ] Docker Compose 配置（nginx/api/celery/redis/postgres/minio 六服务）
+- [ ] Docker Compose 配置（nginx/api/celery/redis/mysql/minio 六服务）
 - [ ] Alembic 初始化 + 全量 migration（所有表一次性创建）
-- [ ] RLS Policy 配置 + 租户上下文中间件
+- [ ] ~~RLS Policy 配置 + 租户上下文中间件~~（远期：多租户 SaaS 阶段迁移 PG 后再做，当前单租户不启用）
 - [ ] JWT 认证模块（登录/刷新/登出，refresh token Redis 黑名单）
 - [ ] **审计日志中间件**（拦截 POST/PUT/DELETE，提取 action/resource 写 audit_logs）
 - [ ] MinIO 集成（上传/下载/签名URL工具函数）
@@ -1202,7 +1206,7 @@ services:
   api:        # FastAPI，Gunicorn 启动 2 个 Uvicorn worker
   celery:     # Celery worker，concurrency=4，负责 AI 长任务
   redis:      # 6379，appendonly yes 持久化
-  postgres:   # 5432，数据 volume 挂载到 /data/postgres
+  mysql:      # 3306，数据 volume 挂载到 /data/mysql
   minio:      # 9000(API)/9001(Console)，数据挂载到 /data/minio
 ```
 
@@ -1227,10 +1231,11 @@ server {
 
 ```
 阶段1：垂直扩展（升配至 8核16G）
-阶段2：Celery 独立服务器 + PostgreSQL 主从读写分离
+阶段2：Celery 独立服务器 + MySQL 主从读写分离
 阶段3：FastAPI 多实例 + Nginx 负载均衡
         └── WebSocket 路由问题：Nginx sticky session 或 Redis Pub/Sub（按 session_id 路由）
-阶段4：K8s + 阿里云 RDS（PostgreSQL）+ 阿里云 OSS（替换 MinIO）
+阶段4：K8s + 阿里云 RDS + 阿里云 OSS（替换 MinIO）
+        └── 多租户 SaaS 阶段：评估迁移 PostgreSQL（RLS 多租户隔离），当前不迁、不并存
 ```
 
 ---

@@ -552,7 +552,7 @@ sudo cp /etc/systemd/system/ai-trainer-api.service /etc/systemd/system/ai-traine
 
 | 项目 | 当前状态 | 说明 |
 |---|---|---|
-| **多租户 SaaS 模式** | standalone 单租户 | 需实现 PostgreSQL RLS + 租户中间件，切换 `DEPLOYMENT_MODE=saas` |
+| **多租户 SaaS 模式** | standalone 单租户（当前 MySQL）| 需实现 PostgreSQL RLS + 租户中间件，切换 `DEPLOYMENT_MODE=saas`（迁 PG 后启用，当前不迁、不并存）|
 | **Avatar 头像上传** | 仅字母头像 | 需要文件上传接口 + 用户表 avatar_url 字段 |
 | **Prompt 沙箱测试功能** | 编辑已实现，测试沙箱未实现 | 超管可在后台编辑 Prompt 但无法在线测试效果，需手动验证 |
 | **AI Provider 管理页面（SA03）** | 通过 SystemConfig 管理 | 支持按企业配置不同的 LLM/ASR/TTS |

@@ -393,8 +393,8 @@ sudo certbot --nginx -d your-domain.com
 
 试用验证通过、签下首批客户前完成：
 
-1. **数据库迁移**：SQLite → PostgreSQL 16（alembic init + pgloader 数据迁移）
-2. **多租户隔离**：所有表加 `tenant_id` + PostgreSQL Row-Level Security + JWT claim
+1. **数据库统一为 MySQL 8.0**（当前生产已用 MySQL；SQLite 仅本地开发备用；远期多租户 SaaS 阶段再评估迁移 PostgreSQL 16，当前不迁、不并存）
+2. **多租户隔离**（远期，迁 PG 后）：所有表加 `tenant_id` + PostgreSQL Row-Level Security + JWT claim
 3. **异步任务队列**：Redis + Celery（题目生成/导出改异步，WS 状态走 Redis Pub/Sub）
 4. **对象存储**：接入阿里云 OSS 或 MinIO（文件上传/下载走签名 URL）
 5. **运维**：JSON 结构化日志 + Sentry + 监控告警 + 数据库自动备份
