@@ -1,0 +1,683 @@
+{
+  "banks": [
+    {
+      "id": "8ae148af-f7a6-46f4-a65b-232358598790",
+      "name": "云电脑销售·知识问答题库",
+      "description": "面向运营商政企客户经理的云电脑销售话术题库，覆盖开场破冰、需求挖掘、集中运维/数据安全/TCO降本/弹性扩容/移动办公/信创利旧卖点讲解、连锁门店/呼叫中心/研发防泄密/政企信创场景化方案、价格/安全/断网/沉没成本异议处理及临门促单。",
+      "source": "manual",
+      "questions": [
+        {
+          "id": "1fce89f5-fb6f-47d4-811b-308ec90ec96e",
+          "question_text": "不用介绍了，我们电脑刚换没多久，云电脑这种东西我们不需要。",
+          "answer_text": "理解理解，刚换完设备确实不想折腾。我不是来让您立刻换电脑的，就是想占用您一分钟，帮您算一笔账：您公司现在这些电脑的电费、运维、软件更新、后期报废处理，三年加起来可能比您想象的要多不少。如果这笔账能省下三四十个百分点，您愿不愿意花两分钟听一下？",
+          "score_points": [
+            {
+              "keyword": "不反驳/先认同",
+              "weight": 25,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "降低对方防御",
+              "weight": 20,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "用TCO/省钱/算账钩子",
+              "weight": 30,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "请求继续沟通/给时间",
+              "weight": 25,
+              "match_type": "semantic"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "easy",
+          "is_active": true
+        },
+        {
+          "id": "54c584cd-f762-491d-bf78-14ac10627ccc",
+          "question_text": "云电脑我听过，最近太忙了，以后再说吧。",
+          "answer_text": "好的好的，您先忙。我就留一句话：云电脑最值钱的地方不是换设备，而是把您公司IT运维和数据安全这两块烦心事接过去。您这周哪天方便，我带个方案过来给您看一眼，五分钟就能讲清楚值不值得深入聊。",
+          "score_points": [
+            {
+              "keyword": "不纠缠/尊重客户",
+              "weight": 25,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "一句话讲清核心价值",
+              "weight": 30,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "提及运维或数据安全",
+              "weight": 25,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "约下次沟通时间",
+              "weight": 20,
+              "match_type": "semantic"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "easy",
+          "is_active": true
+        },
+        {
+          "id": "04360f95-6c40-4bc0-9a30-86203ca8f601",
+          "question_text": "你们先给我介绍一下云电脑吧，我初步了解一下。",
+          "answer_text": "没问题，我先用最简单的方式说：云电脑就是您的桌面系统运行在运营商数据中心，本地只留一个屏幕和键盘。这样 IT 能远程统管，数据也能集中保护。介绍之前我想先了解您这边——公司大概多少人、有没有自己的 IT 运维人员、平时最头疼的是采购电脑、修电脑，还是数据安全？",
+          "score_points": [
+            {
+              "keyword": "用通俗语言定义云电脑",
+              "weight": 25,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "提及集中运维/数据安全",
+              "weight": 25,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "追问企业规模/人数",
+              "weight": 20,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "追问IT现状/痛点",
+              "weight": 30,
+              "match_type": "semantic"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "easy",
+          "is_active": true
+        },
+        {
+          "id": "edf8a308-82d6-4d23-8473-1cdfa3d584e4",
+          "question_text": "我们刚采购了一批电脑，暂时不想再动 IT 投入了。",
+          "answer_text": "明白，刚投入完确实敏感。那我想多问一句：这批电脑主要给哪些人用？是固定办公位，还是也会涉及外勤、出差或者门店？另外您现在 IT 人员维护这些设备，主要精力是花在系统重装、软件更新，还是修硬件上？",
+          "score_points": [
+            {
+              "keyword": "认同客户投入顾虑",
+              "weight": 20,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "追问使用人群/场景",
+              "weight": 25,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "追问IT运维负担",
+              "weight": 30,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "为后续终端利旧/试点铺垫",
+              "weight": 25,
+              "match_type": "semantic"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "easy",
+          "is_active": true
+        },
+        {
+          "id": "6c1eeb94-394d-4637-b31d-d63561b78936",
+          "question_text": "我们全国两百多家门店，每次开新店、装系统、装收银软件，总部都要派人出差，成本太高了。",
+          "answer_text": "这确实是连锁行业的典型痛点。我想先确认几个关键点：第一，新店桌面主要是收银、办公还是两者都有？第二，门店当地有没有驻场 IT，还是说全部依赖总部远程或出差？第三，你们现在开一个新店的桌面环境，从拆箱到能用大概要几天？了解清楚我才能给您一个可复制的快速开店方案。",
+          "score_points": [
+            {
+              "keyword": "确认门店桌面用途",
+              "weight": 25,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "确认IT支持方式",
+              "weight": 25,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "确认当前部署周期",
+              "weight": 25,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "引出快速开店/标准化方案",
+              "weight": 25,
+              "match_type": "semantic"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "medium",
+          "is_active": true
+        },
+        {
+          "id": "30590974-495c-402c-9a38-f7af02918a36",
+          "question_text": "你说的集中运维管控，到底能省多少事？",
+          "answer_text": "这么说吧，传统 PC 是您得一趟趟跑现场、一台台装系统；云电脑是管理员在云端后台统一分发镜像、批量装软件、一键开关机，甚至远程重装。百人规模的企业，维护工作量通常能下降八成以上。最重要的是新员工入职，桌面分钟级开通，不用等领导批采购、等物流、等装机。",
+          "score_points": [
+            {
+              "keyword": "云端统一分发镜像/批量管理",
+              "weight": 25,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "百人规模运维工作量下降80%",
+              "weight": 25,
+              "match_type": "exact"
+            },
+            {
+              "keyword": "新员工桌面分钟级开通",
+              "weight": 25,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "对比传统逐台维护",
+              "weight": 25,
+              "match_type": "semantic"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "medium",
+          "is_active": true
+        },
+        {
+          "id": "16c97ef3-13a8-4c48-bc9d-1c998a0546da",
+          "question_text": "我们最担心内部资料泄露，云电脑真能保证数据安全吗？",
+          "answer_text": "您这个担心我特别理解。云电脑的核心叫\"数据不落地\"——文件、代码、客户资料全部存在云端，本地终端只显示画面，拷不走也拆不走硬盘。配合传输加密、租户隔离、屏幕水印、剪贴板/打印/截屏管控，再加上运营商级的等保三级和央企安全背书，泄密风险比传统 PC 低很多。",
+          "score_points": [
+            {
+              "keyword": "数据不落地",
+              "weight": 25,
+              "match_type": "exact"
+            },
+            {
+              "keyword": "本地不留文件/终端只显示画面",
+              "weight": 20,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "传输加密/租户隔离/外设管控",
+              "weight": 25,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "等保三级/央企安全背书",
+              "weight": 15,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "降低泄密风险",
+              "weight": 15,
+              "match_type": "semantic"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "medium",
+          "is_active": true
+        },
+        {
+          "id": "b39b9f92-7934-45a4-9335-8c49f1c54726",
+          "question_text": "你们云电脑比我自己买电脑，到底是贵还是便宜？",
+          "answer_text": "不能只看月租，要看三年总拥有成本。百人场景传统 PC 三年下来，硬件采购、电费、运维人力、软件授权、折旧报废，行业数据大概在 111 到 145 万；运营商云电脑三年通常在 20 到 36 万这个区间。电费能省九成以上，运维人力能降八成，硬件更新周期从三五年拉长到八到十年。您要是方便，我把您现有人数、电费、运维成本输进去，给您出一份真实对比表。",
+          "score_points": [
+            {
+              "keyword": "用三年TCO对比",
+              "weight": 25,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "传统PC 111-145万/云电脑20-36万",
+              "weight": 30,
+              "match_type": "exact"
+            },
+            {
+              "keyword": "电费省90%+/运维降80%+",
+              "weight": 25,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "主动提出为客户算账",
+              "weight": 20,
+              "match_type": "semantic"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "medium",
+          "is_active": true
+        },
+        {
+          "id": "92bc59ec-f77a-437a-8ee4-343df2d197f7",
+          "question_text": "我们业务波动大，旺季要临时加人，淡季又要减，电脑不好配。",
+          "answer_text": "这正是云电脑最适合的场景。桌面是弹性的，旺季需要新增坐席或门店岗位，您在后台几分钟就能开出来；淡季业务结束，直接释放资源，不用再为一堆闲置电脑发愁。对比一次性采购 PC，旺季来不及买、淡季只能吃灰，云电脑的弹性伸缩能把设备和人力匹配起来。",
+          "score_points": [
+            {
+              "keyword": "弹性扩容/分钟级开通",
+              "weight": 30,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "淡季释放资源/避免闲置",
+              "weight": 25,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "适合业务波动场景",
+              "weight": 20,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "对比传统PC一次性采购",
+              "weight": 25,
+              "match_type": "semantic"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "medium",
+          "is_active": true
+        },
+        {
+          "id": "fe15ba78-fad1-4605-b5c8-9c3185ce0370",
+          "question_text": "员工出差或者在家办公，能用吗？",
+          "answer_text": "当然可以。一个账号可以在办公室、家里、手机上登录同一个桌面，看到的就是公司里的那台云电脑，文件、应用、进度完全一致。员工外勤、出差、居家办公都不用背电脑，也不用把资料拷到个人设备上，既方便又安全。配合运营商的 5G 和云网融合，移动接入体验也有保障。",
+          "score_points": [
+            {
+              "keyword": "多终端接入/同一桌面",
+              "weight": 30,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "移动办公/出差/居家办公",
+              "weight": 25,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "资料不落地个人设备",
+              "weight": 25,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "5G/云网融合保障体验",
+              "weight": 20,
+              "match_type": "keyword"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "medium",
+          "is_active": true
+        },
+        {
+          "id": "191f799b-17d4-4651-9dc6-1a4e245297b7",
+          "question_text": "我们有些老电脑还能用，换了不是浪费吗？",
+          "answer_text": "您这些老电脑不用扔。云电脑支持终端利旧——旧 PC 装上软终端就能当云电脑用，显示器、键盘鼠标全保留。如果是新购终端，也可以选低功耗瘦客户机，几十瓦功耗，比传统主机省电。另外我们还有信创版本，适配统信 UOS、麒麟 OS 和海光、鲲鹏、飞腾这些国产芯片，方便后续国产化替换。",
+          "score_points": [
+            {
+              "keyword": "终端利旧/旧PC装软终端",
+              "weight": 30,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "显示器键鼠保留",
+              "weight": 15,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "低功耗瘦终端",
+              "weight": 20,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "信创/统信/麒麟/国产芯片",
+              "weight": 20,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "降低一次性换机成本",
+              "weight": 15,
+              "match_type": "semantic"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "easy",
+          "is_active": true
+        },
+        {
+          "id": "ab7413d6-f8ca-48e2-8c85-3bff7ed78a28",
+          "question_text": "我们是连锁品牌，每年要开几十家店，每家店都要装收银和办公系统，太慢了。",
+          "answer_text": "连锁开店最怕的就是\"千店千面\"。云电脑的做法是总部先做一套标准镜像，收银软件、办公系统、打印机驱动、品牌壁纸都预装好，新店开业时后台一键克隆，几分钟就能出桌面。门店本地只放瘦终端，坏了直接换一台登录，数据全在云端。像联华超市全国三千多家门店用类似方案，成本预估下降三成，运维响应从天级缩短到分钟级。",
+          "score_points": [
+            {
+              "keyword": "标准化镜像一键克隆",
+              "weight": 25,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "新店桌面分钟级开通",
+              "weight": 25,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "总部统管/门店无本地数据",
+              "weight": 20,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "引用连锁门店真实案例",
+              "weight": 20,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "瘦终端/坏了直接换",
+              "weight": 10,
+              "match_type": "semantic"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "medium",
+          "is_active": true
+        },
+        {
+          "id": "bec1e049-29a4-45a4-84ab-59b074f642a7",
+          "question_text": "我们是呼叫中心，话务量波动特别大，淡季和旺季坐席差三四倍。",
+          "answer_text": "呼叫中心是云电脑非常成熟的场景。旺季临时招来的坐席，后台批量开通云桌面，预装好 CRM 和接听软件，人到岗就能打电话；淡季坐席减少，直接释放桌面，不用保留大量闲置 PC。行业里早就有标杆，比如运营商自建的云呼叫中心，一千八百台云桌面服务三千话务员；呼叫中心用上云终端后，桌面能耗比传统 PC 终端能节约约八成。您如果坐席数量大，我们还可以用池化桌面，一份资源多账号共享，进一步压低成本。",
+          "score_points": [
+            {
+              "keyword": "弹性坐席/批量开通",
+              "weight": 25,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "淡季释放/避免资产闲置",
+              "weight": 20,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "预装CRM/接听软件",
+              "weight": 15,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "呼叫中心真实案例/能耗降80%",
+              "weight": 20,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "池化桌面/资源包降低成本",
+              "weight": 20,
+              "match_type": "keyword"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "medium",
+          "is_active": true
+        },
+        {
+          "id": "78b8d944-78a5-4f45-bd39-975cdb1c06ee",
+          "question_text": "我们是研发型企业，源代码和客户资料不能出任何问题，你们方案怎么做？",
+          "answer_text": "这种场景我们一般建议分层部署：开发环境走专属云或私有云，核心代码和客户数据不出内网；普通办公用公有云，弹性好成本低。终端层面只留画面，源代码集中存储在云端安全专区，配合多副本备份和精细化权限管控，外包或临时人员到期即回收桌面。像广汽研究院、华为车 BU 做 AI 标注都用类似思路，把敏感数据锁在云端，终端不留痕迹。",
+          "score_points": [
+            {
+              "keyword": "专属云/私有云/数据不出内网",
+              "weight": 25,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "分层部署/开发与普通办公隔离",
+              "weight": 20,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "源代码云端集中存储/多副本备份",
+              "weight": 20,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "精细化权限/外包到期回收桌面",
+              "weight": 20,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "引用研发防泄密案例",
+              "weight": 15,
+              "match_type": "semantic"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "hard",
+          "is_active": true
+        },
+        {
+          "id": "484b2beb-e7b9-423d-9e1f-c2e2d5692f09",
+          "question_text": "我们是政府单位，上头要求做信创替代，你们云电脑能接吗？",
+          "answer_text": "能接，而且运营商云电脑在信创这块很有优势。我们提供从服务器、操作系统、桌面软件到终端的全链路国产化方案，适配统信 UOS、麒麟 OS，以及海光、鲲鹏、飞腾等国产芯片，满足\"2+8+N\"信创替代要求。上海已经有政务云资源池的信创云电脑落地案例。同时我们是央企背景，具备等保三级和政务云合规资质，后续审计和验收我们都配合。",
+          "score_points": [
+            {
+              "keyword": "全链路国产化/信创适配",
+              "weight": 25,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "统信/麒麟/海光/鲲鹏/飞腾",
+              "weight": 20,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "2+8+N信创替代",
+              "weight": 15,
+              "match_type": "exact"
+            },
+            {
+              "keyword": "等保三级/央企安全背书",
+              "weight": 20,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "政务信创落地案例",
+              "weight": 20,
+              "match_type": "semantic"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "medium",
+          "is_active": true
+        },
+        {
+          "id": "3ae05a41-d524-4631-86d2-18e06f6db6f7",
+          "question_text": "按月订阅看着便宜，三年五年算下来，未必比一次性买电脑省吧？",
+          "answer_text": "您算得很对，所以咱们不能只看月租，要看三年总拥有成本。传统 PC 三年除了买机器，还有电费、运维、软件授权、维修、折旧报废，百人场景业内数据在 111 到 145 万；云电脑三年大概在 20 到 36 万。电费省九成以上，运维人力降八成，硬件更新周期从三五年拉到八到十年。您把真实电费单和 IT 工资给我，我给您做一份两家对比表，数字不会骗人。",
+          "score_points": [
+            {
+              "keyword": "肯定客户算账逻辑",
+              "weight": 15,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "三年TCO对比/111-145万 vs 20-36万",
+              "weight": 30,
+              "match_type": "exact"
+            },
+            {
+              "keyword": "电费省90%+/运维降80%+",
+              "weight": 25,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "提出按客户真实数据算账",
+              "weight": 20,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "硬件更新周期拉长",
+              "weight": 10,
+              "match_type": "semantic"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "hard",
+          "is_active": true
+        },
+        {
+          "id": "a346c878-c69e-4811-9108-5a50ec22b75e",
+          "question_text": "数据放你们运营商云上，万一被内部人员看到，或者泄密了怎么办？",
+          "answer_text": "数据安全确实是头等大事。第一，云电脑可以设置\"数据不落地\"，本地终端只接收画面，文件拷不出去；第二，云端有多租户隔离、传输加密、等保三级，运营商内部也有严格的权限和审计制度；第三，如果您对合规要求特别高，我们可以走专属云或私有云部署，核心数据不出您的机房。我们还可以提供等保测评报告和安全白皮书，您让信息部门一起审。",
+          "score_points": [
+            {
+              "keyword": "数据不落地/终端只显示画面",
+              "weight": 25,
+              "match_type": "exact"
+            },
+            {
+              "keyword": "多租户隔离/传输加密/等保三级",
+              "weight": 25,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "专属云/私有云/数据不出机房",
+              "weight": 20,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "提供安全报告/白皮书",
+              "weight": 15,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "邀请信息部门参与审核",
+              "weight": 15,
+              "match_type": "semantic"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "hard",
+          "is_active": true
+        },
+        {
+          "id": "ab8b9969-b201-4fc5-8fb6-310883380669",
+          "question_text": "云电脑全靠网络，万一断网了，全公司岂不是瘫痪了？",
+          "answer_text": "这个风险我们可以用三层防护来解。第一层是网络本身，建议主备线路或 MPLS 云专线，保证稳定性；第二层是 4G/5G 备份，主线路出问题可以临时切到移动网络；第三层是 SLA 保障和快速排障流程，运营商有属地运维团队 7×24 小时响应。对于极少数关键岗位，也可以保留一两台本地备用机。实际商用中，办公网络本来就要求稳定，云电脑只是把对网络的依赖显性化了。",
+          "score_points": [
+            {
+              "keyword": "主备网络/专线/MPLS VPN",
+              "weight": 25,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "4G/5G备份",
+              "weight": 20,
+              "match_type": "keyword"
+            },
+            {
+              "keyword": "SLA保障/属地7x24响应",
+              "weight": 20,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "关键岗位保留本地备用机",
+              "weight": 15,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "不回避网络依赖/给出缓解方案",
+              "weight": 20,
+              "match_type": "semantic"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "hard",
+          "is_active": true
+        },
+        {
+          "id": "6275c763-cde7-47b0-8d6a-decd65ea56d7",
+          "question_text": "我们现有电脑还能用，现在换云电脑，之前的投入不是全浪费了？",
+          "answer_text": "不用全换，可以逐步过渡。旧 PC 装上软终端就能当云电脑用，显示器、键盘鼠标、打印机全保留，沉没成本不会浪费。我建议从三类人先试点：新增岗位、流动性高的岗位，或者数据敏感度高的岗位，比如财务、研发、外包人员。跑顺了再分批替换。这样您既不用一次性投入，又能先把云电脑的省钱和安全价值验证出来。",
+          "score_points": [
+            {
+              "keyword": "终端利旧/旧PC装软终端",
+              "weight": 25,
+              "match_type": "exact"
+            },
+            {
+              "keyword": "显示器键鼠保留/不浪费",
+              "weight": 15,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "逐步过渡/分批替换",
+              "weight": 20,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "建议试点人群/新增/流动/敏感岗位",
+              "weight": 25,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "先验证价值再扩大",
+              "weight": 15,
+              "match_type": "semantic"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "hard",
+          "is_active": true
+        },
+        {
+          "id": "5ccd507e-674f-48d4-9345-67b1e6925b43",
+          "question_text": "我再考虑考虑，也跟其他厂商比比价。",
+          "answer_text": "应该的，货比三家才放心。我建议您别光比月租，要比三年总成本和后续服务。这样，我先在您公司申请一个小范围试用，比如五到十个账号，跑两周真实业务，您把电费、运维量、员工体验都对比一下。您也可以把我们和互联网云厂商放一起比——云电脑拼的不只是桌面本身，还有网络、专线和属地服务，这正是我们运营商的强项。试用完您再做决定，我也帮您把对比表做好。",
+          "score_points": [
+            {
+              "keyword": "认可比价/不施压",
+              "weight": 20,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "提醒对比三年TCO/服务",
+              "weight": 25,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "推动试用/小范围试点",
+              "weight": 25,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "引导与互联网云厂商对比/突出云网融合与属地服务",
+              "weight": 15,
+              "match_type": "semantic"
+            },
+            {
+              "keyword": "帮助做对比表/降低决策门槛",
+              "weight": 15,
+              "match_type": "semantic"
+            }
+          ],
+          "max_score": 100.0,
+          "difficulty": "medium",
+          "is_active": true
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "68fc6eaf-24f9-42d3-8bcf-9761ab64b8c3",
+      "title": "云电脑销售·知识问答",
+      "description": "云电脑销售·知识问答题库对应的客户体验任务，练习与考核均从该题库抽题。",
+      "type": "qa",
+      "status": "active",
+      "config": {
+        "question_count_practice": 5,
+        "question_count_assessment": 8
+      },
+      "bank_ids": [
+        "8ae148af-f7a6-46f4-a65b-232358598790"
+      ]
+    }
+  ]
+}
